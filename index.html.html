@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النصوص والترجمة - تصميم عصري</title>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+          integrity="sha512-p1CmS0FZK0v6kS1z2l5u3b3Cw5s3m8ZrKxSg1v3rN7JmM4vP0CzYfM8k8bQf0c5a0JmQolupmY8R5Z4Yx1sQ=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #fff9c4 0%, #ffecb3 100%);
+            color: #5d4037; padding: 20px; min-height: 100vh; line-height: 1.7;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header {
+            text-align: center; margin-bottom: 40px; padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px; box-shadow: 0 8px 25px rgba(130, 80, 30, 0.15);
+        }
+        h1 {
+            font-size: 2.5rem; color: #ff8f00; margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .description { font-size: 1.1rem; color: #6d4c41; max-width: 800px; margin: 0 auto; }
+        .content { display: flex; flex-direction: column; gap: 25px; margin-bottom: 40px; }
+
+        .texts-container, .keywords-container {
+            background: rgba(255, 255, 255, 0.92); border-radius: 15px; padding: 25px;
+            box-shadow: 0 8px 25px rgba(130, 80, 30, 0.15);
+        }
+        .section-title {
+            display: flex; align-items: center; gap: 12px; margin-bottom: 25px;
+            padding-bottom: 15px; border-bottom: 2px solid #ffd54f;
+            color: #ff8f00; font-size: 1.5rem;
+        }
+        .text-item {
+            margin-bottom: 25px; padding: 20px; border-radius: 12px;
+            background: linear-gradient(to left, #fff3e0 0%, #ffecb3 100%);
+            transition: all 0.3s ease; border-right: 4px solid #ffb300;
+            opacity: 0; transform: translateY(20px);
+        }
+        .text-item.active { opacity: 1; transform: translateY(0); }
+        .text-item:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(130,80,30,0.2); }
+        .english {
+            font-weight: 600; color: #00695c; margin-bottom: 12px;
+            font-size: 1.1rem; padding-bottom: 10px; border-bottom: 1px dashed #ffb300;
+        }
+        .arabic { color: #37474f; font-size: 1.1rem; line-height: 1.8; }
+        .highlight {
+            background: linear-gradient(120deg, #ffecb3 0%, #ffd54f 100%);
+            padding: 4px 10px; border-radius: 6px; font-weight: 700; color: #bf360c;
+            box-shadow: 0 2px 5px rgba(130,80,30,0.2);
+        }
+
+        .keywords-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px;
+        }
+        .keyword-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px; background: linear-gradient(to left, #fff3e0 0%, #ffecb3 100%);
+            border-radius: 10px; transition: all 0.3s ease; border-right: 4px solid #ffb300;
+            opacity: 0; transform: translateX(20px);
+        }
+        .keyword-item.active { opacity: 1; transform: translateX(0); }
+        .keyword-item:hover { transform: translateX(-5px); box-shadow: 0 5px 15px rgba(130,80,30,0.2); }
+        .keyword-item strong { color: #d84315; font-size: 1.1rem; }
+        .keyword-item span { color: #37474f; font-weight: 600; }
+
+        .source-link { text-align: center; margin-top: 50px; padding: 30px; }
+        .telegram-link {
+            display: inline-block; padding: 18px 40px;
+            background: linear-gradient(135deg, #0088cc 0%, #005580 100%);
+            color: #fff; text-decoration: none; font-weight: 800; font-size: 1.4rem;
+            border-radius: 50px; box-shadow: 0 0 15px rgba(0,136,204,0.6);
+            transition: all 0.4s ease; position: relative; overflow: hidden; letter-spacing: 1px;
+            text-transform: uppercase; animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 15px rgba(0,136,204,0.6); }
+            50% { box-shadow: 0 0 30px rgba(0,136,204,0.9), 0 0 60px rgba(0,136,204,0.6); }
+            100% { box-shadow: 0 0 15px rgba(0,136,204,0.6); }
+        }
+        .telegram-link::before {
+            content: '';
+            position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0.2),
+                                        rgba(255,255,255,0.1), rgba(255,255,255,0.05), transparent);
+            transform: rotate(30deg); animation: shine 4s infinite;
+        }
+        @keyframes shine { 0% { left:-50%; } 20%,100% { left:100%; } }
+        .telegram-link:hover { animation: none; box-shadow: 0 0 25px rgba(0,136,204,0.8), 0 0 50px rgba(0,136,204,0.5); transform: translateY(-5px) scale(1.05); }
+        .telegram-link i { margin-left: 10px; }
+
+        .footer { text-align: center; margin-top: 40px; padding: 20px; color: #6d4c41; font-size: 0.9rem; }
+
+        /* تحسينات للجوال */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .description { font-size: 1rem; }
+            .texts-container, .keywords-container { padding: 15px; }
+            .text-item { padding: 15px; }
+            .keyword-item { padding: 15px; }
+            .keywords-grid { grid-template-columns: 1fr; }
+            .telegram-link { padding: 15px 30px; font-size: 1.2rem; }
+        }
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            .section-title { font-size: 1.3rem; }
+            .english, .arabic { font-size: 1rem; }
+            .telegram-link { padding: 12px 25px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-language"></i> النصوص والترجمة</h1>
+            <p class="description">مصطلحات تقنية مع ترجمتها العربية بتصميم عصري</p>
+        </header>
+
+        <div class="content">
+            <div class="texts-container">
+                <div class="section-title">
+                    <i class="fas fa-list-ul"></i>
+                    <h2>النصوص المترجمة</h2>
+                </div>
+                
+                <div class="text-item">
+                    <div class="english">The <span class="highlight">Internet</span> is an international computer network made up of thousands of networks linked together.</div>
+                    <div class="arabic"><span class="highlight">الإنترنت</span> شبكة حواسيب دولية مكوّنة من آلاف الشبكات المترابطة معًا.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">All these computers communicate with one another; they share data, resources, and transfer information.</div>
+                    <div class="arabic">تتواصل كل هذه الحواسيب مع بعضها؛ فهي تتبادل البيانات والموارد وتنقل المعلومات.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">To do it they need to use the same language or protocol: <span class="highlight">TCP/IP</span> (Transmission Control Protocol / <span class="highlight">Internet</span> Protocol).</div>
+                    <div class="arabic">لتحقيق ذلك يجب أن تستخدم نفس اللغة أو البروتوكول: ‏<span class="highlight">TCP/IP</span>‏ (بروتوكول التحكم بالنقل/بروتوكول <span class="highlight">الإنترنت</span>).</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">Every computer is given an address or IP number.</div>
+                    <div class="arabic">يُمنَح كل حاسوب عنوانًا أو رقم IP.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">This number is a way to identify the computer on the <span class="highlight">Internet</span>.</div>
+                    <div class="arabic">يمثّل هذا الرقم وسيلةً للتعرّف على الحاسوب على <span class="highlight">الإنترنت</span>.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">To use the <span class="highlight">Internet</span> you basically need a computer, the right connection software and a <span class="highlight">modem</span> to connect to a telephone line and then access your ISP (<span class="highlight">Internet</span> Service Provider).</div>
+                    <div class="arabic">لاستخدام <span class="highlight">الإنترنت</span> تحتاج أساسًا إلى حاسوب وبرامج اتصال مناسبة و<span class="highlight">مودِم</span> للاتصال بخط الهاتف ثم الوصول إلى مزوّد خدمة <span class="highlight">الإنترنت</span> (ISP).</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">The <span class="highlight">modem</span> (modulator-demodulator) converts the digital signals stored in the computer into analogue signals that can be transmitted over telephone lines.</div>
+                    <div class="arabic">يقوم ال<span class="highlight">مودِم</span> (مُعدِّل/مُزالة التعديل) بتحويل الإشارات الرقمية المخزنة في الحاسوب إلى إشارات تماثلية يمكن إرسالها عبر خطوط الهاتف.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">There are two basic types: external, with a cable plugged into the computer via a <span class="highlight">USB port</span>, and internal, an expansion card inside the computer.</div>
+                    <div class="arabic">هناك نوعان أساسيان: خارجي يُوصَل بسلك عبر <span class="highlight">منفذ USB</span>، وداخلي عبارة عن بطاقة توسعة داخل الحاسوب.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">A <span class="highlight">PC card <span class="highlight">modem</span></span> is a different, more versatile option for laptops and mobile phones.</div>
+                    <div class="arabic">يُعدّ <span class="highlight">مودِم</span> بطاقة الحاسوب خيارًا مختلفًا وأكثر مرونة لأجهزة الحواسيب المحمولة والهواتف.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">At first most computers used a <span class="highlight">dial-up</span> telephone connection that worked through the standard telephone line.</div>
+                    <div class="arabic">في البداية استخدمت معظم الحواسيب اتصال الاتصال الهاتفي Dial-up عبر خط الهاتف العادي.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">Now a <span class="highlight">broadband</span> connection, a high data transmission rate <span class="highlight">Internet</span> connection, has become more popular: either <span class="highlight">ADSL</span> (Asymmetric Digital Subscriber Line), which allows you to use the same telephone line for voice and fast <span class="highlight">Internet</span> access, or cable, offered by most TV cable providers.</div>
+                    <div class="arabic">أما الآن فأصبح اتصال النطاق العريض Broadband، وهو اتصال عالي سرعة نقل البيانات، الأكثر شيوعًا: إمّا <span class="highlight">‏ADSL‏</span> (خط المشترك الرقمي غير المتماثل) الذي يتيح استخدام خط الهاتف نفسه للصوت والنفاذ السريع للإنترنت، أو الكابل الذي توفره معظم شركات تلفزيون الكابل.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">The basic equipment has changed drastically in the last few years.</div>
+                    <div class="arabic">لقد تغيّر العتاد الأساسي تغيّرًا جذريًا خلال السنوات القليلة الماضية.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">You no longer need a computer to use the <span class="highlight">Internet</span>.</div>
+                    <div class="arabic">لم تعد بحاجةٍ إلى حاسوب لاستخدام <span class="highlight">الإنترنت</span>.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english"><span class="highlight">Web TV</span> provides <span class="highlight">email</span> and access to the Web via a normal TV set plus a high-speed <span class="highlight">modem</span>.</div>
+                    <div class="arabic">يوفّر Web TV البريد الإلكتروني والوصول إلى الويب عبر جهاز تلفاز عادي بالإضافة إلى <span class="highlight">مودِم</span> عالي السرعة.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">More recently, 3Generation mobile phones and PDAs (personal digital assistants) also allow you to go online with <span class="highlight">wireless</span> connections, without cables.</div>
+                    <div class="arabic">ومؤخرًا تتيح هواتف الجيل الثالث ومساعدات الجيب الرقمية (PDAs) الاتصال ب<span class="highlight">الإنترنت</span> عبر اتصالات <span class="highlight">لاسلكي</span>ة دون أسلاك.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">Telephone lines are not essential either.</div>
+                    <div class="arabic">خطوط الهاتف ليست ضرورية أيضًا.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english"><span class="highlight">Satellites</span> orbiting the earth enable your computer to send and receive <span class="highlight">Internet</span> files.</div>
+                    <div class="arabic">تُمكّن الأقمار الصناعية التي تدور حول الأرض حاسوبك من إرسال الملفات واستقبالها عبر <span class="highlight">الإنترنت</span>.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">Finally, the <span class="highlight">power-line <span class="highlight">Internet</span></span>, still under development, provides access via a power plug.</div>
+                    <div class="arabic">وأخيرًا يوفّر <span class="highlight">إنترنت عبر خطوط الكهرباء</span>، وهو لا يزال قيد التطوير، الوصولَ عبر مأخذ الكهرباء.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">The <span class="highlight">Internet</span> consists of many systems that offer different facilities to users.</div>
+                    <div class="arabic">يتكوّن <span class="highlight">الإنترنت</span> من أنظمة عديدة تقدّم خدمات مختلفة للمستخدمين.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">WWW, the World Wide Web, is a collection of files or pages containing links to other documents on the Net.</div>
+                    <div class="arabic">الويب World Wide Web هو مجموعة من الملفات أو الصفحات التي تحتوي على روابط لوثائق أخرى على الشبكة.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">It&#x27;s by far the most popular system.</div>
+                    <div class="arabic">وهو بلا شك النظام الأكثر شيوعًا.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">Most <span class="highlight">Internet</span> services are now integrated on the Web.</div>
+                    <div class="arabic">معظم خدمات <span class="highlight">الإنترنت</span> أصبحت الآن مدمجة ضمن الويب.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english"><span class="highlight">Email</span>, or electronic mail, is for the exchange of messages and attached files.</div>
+                    <div class="arabic">البريد الإلكتروني مخصّص لتبادل الرسائل والملفات المرفقة.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">Mailing lists (or listservs) are based on programs that send messages on a certain topic to all subscribed users.</div>
+                    <div class="arabic">قوائم المراسلة (Listservs) تعتمد على برامج تُرسل رسائل حول موضوع معيّن إلى جميع المستخدمين المشتركين.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">Chat and instant messaging are for real-time conversations; you type your messages on the keyboard.</div>
+                    <div class="arabic">الدردشة والرسائل الفورية مخصّصتان للمحادثات الفورية؛ حيث تكتب رسائلك على لوحة المفاتيح.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english"><span class="highlight">Internet</span> telephone is a system that lets people make voice calls via the <span class="highlight">Internet</span>.</div>
+                    <div class="arabic">هاتف <span class="highlight">الإنترنت</span> نظام يتيح للناس إجراء مكالمات صوتية عبر <span class="highlight">الإنترنت</span>.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english"><span class="highlight">Video conference</span> allows the transmission of video and audio signals in real time so participants can exchange data, talk and see one another.</div>
+                    <div class="arabic">المؤتمر المرئي يتيح نقل الإشارات المرئية والصوتية آنياً بحيث يتمكّن المشاركون من تبادل البيانات والتحدّث ورؤية بعضهم البعض.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english">File Transfer Protocol (<span class="highlight">FTP</span>) is used to transfer files between computers.</div>
+                    <div class="arabic"><span class="highlight">بروتوكول نقل الملفات</span> (FTP) يُستخدم لنقل الملفات بين الحواسيب.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english"><span class="highlight">Newsgroups</span> are public bulletin boards where people send, read and respond to messages stored on a central computer.</div>
+                    <div class="arabic"><span class="highlight">مجموعات الأخبار</span> هي لوحات إعلانات عامة يرسل فيها الناس الرسائل ويقرؤونها ويجيبون عليها والمخزنة على حاسوب مركزي.</div>
+                </div>
+        
+                <div class="text-item">
+                    <div class="english"><span class="highlight">TELNET</span> enables a computer to function as a terminal working from a remote computer to use online databases or library catalogues.</div>
+                    <div class="arabic">يُمكّن TELNET الحاسوب من العمل كطرفية من حاسوب بعيد لاستخدام قواعد البيانات أو فهارس المكتبات عبر <span class="highlight">الإنترنت</span>.</div>
+                </div>
+        
+            </div>
+
+            <div class="keywords-container">
+                <div class="section-title">
+                    <i class="fas fa-key"></i>
+                    <h2>الكلمات المهمة</h2>
+                </div>
+                <div class="keywords-grid">
+                    
+                    <div class="keyword-item">
+                        <strong>Internet</strong>
+                        <span>الإنترنت</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>World Wide Web (WWW)</strong>
+                        <span>الشبكة العنكبوتية</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>TCP/IP</strong>
+                        <span>TCP/IP</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>IP number / address</strong>
+                        <span>رقم/عنوان IP</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>ISP (Internet Service Provider)</strong>
+                        <span>مزود خدمة الإنترنت</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>modem</strong>
+                        <span>مودِم</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>external modem</strong>
+                        <span>مودِم خارجي</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>internal modem</strong>
+                        <span>مودِم داخلي</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>PC card modem</strong>
+                        <span>مودِم بطاقة حاسوب</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>dial-up</strong>
+                        <span>اتصال هاتفي (Dial-up)</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>broadband</strong>
+                        <span>نطاق عريض</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>ADSL</strong>
+                        <span>‏ADSL‏</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>cable Internet</strong>
+                        <span>إنترنت عبر الكابل</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>Web TV</strong>
+                        <span>تلفاز الويب</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>3G</strong>
+                        <span>الجيل الثالث 3G</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>PDA</strong>
+                        <span>مساعد رقمي شخصي</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>wireless</strong>
+                        <span>لاسلكي</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>satellites</strong>
+                        <span>أقمار صناعية</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>power-line Internet</strong>
+                        <span>إنترنت عبر خطوط الكهرباء</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>email</strong>
+                        <span>بريد إلكتروني</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>mailing list</strong>
+                        <span>قائمة مراسلة</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>chat / instant messaging</strong>
+                        <span>دردشة/رسائل فورية</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>Internet telephone (VoIP)</strong>
+                        <span>هاتف الإنترنت (VoIP)</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>video conference</strong>
+                        <span>مؤتمر مرئي</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>FTP</strong>
+                        <span>بروتوكول نقل الملفات</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>newsgroups</strong>
+                        <span>مجموعات الأخبار</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>TELNET</strong>
+                        <span>تلنت</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>bandwidth</strong>
+                        <span>عرض الحزمة</span>
+                    </div>
+            
+                    <div class="keyword-item">
+                        <strong>USB port</strong>
+                        <span>منفذ USB</span>
+                    </div>
+            
+                </div>
+            </div>
+        </div>
+
+        <div class="source-link">
+            <a href="https://t.me/IT_X_E4" class="telegram-link" target="_blank" rel="noopener">
+                <i class="fab fa-telegram"></i> قناة IT_X_E4
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>تم توليد هذه الصفحة تلقائيًا من ملف JSON مع تجربة قراءة مريحة.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const textItems = document.querySelectorAll('.text-item');
+            const keywordItems = document.querySelectorAll('.keyword-item');
+
+            function animateOnScroll() {
+                textItems.forEach(item => {
+                    const r = item.getBoundingClientRect();
+                    if (r.top < window.innerHeight - 50) item.classList.add('active');
+                });
+                keywordItems.forEach(item => {
+                    const r = item.getBoundingClientRect();
+                    if (r.top < window.innerHeight - 50) item.classList.add('active');
+                });
+            }
+
+            window.addEventListener('scroll', animateOnScroll);
+            animateOnScroll();
+
+            const telegramLink = document.querySelector('.telegram-link');
+            telegramLink.addEventListener('mouseover', function() { this.style.animation = 'pulse 0.5s infinite'; });
+            telegramLink.addEventListener('mouseout', function() { this.style.animation = 'pulse 2s infinite'; });
+        });
+    </script>
+</body>
+</html>
